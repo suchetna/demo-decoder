@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Demo Decoder - AI Marketing Transparency Scorecard</title>
+    <meta name="description" content="Interactive framework to evaluate AI vendor marketing transparency. Compare Microsoft Copilot vs Anthropic Claude on 7 critical disclosure criteria.">
+    <meta name="author" content="Such Bauri">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://YOUR-USERNAME.github.io/demo-decoder/">
+    <meta property="og:title" content="The Demo Decoder - AI Marketing Transparency Scorecard">
+    <meta property="og:description" content="A 7-point framework to evaluate whether enterprise AI marketing is being honest about capabilities, limitations, and implementation realities.">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://YOUR-USERNAME.github.io/demo-decoder/">
+    <meta property="twitter:title" content="The Demo Decoder - AI Marketing Transparency Scorecard">
+    <meta property="twitter:description" content="Evaluate AI vendor transparency: Does their marketing disclose accuracy limitations, implementation timelines, and governance requirements?">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✓</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-radius: 1rem 1rem 0 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .header .subtitle {
+            font-size: 1.25rem;
+            color: #64748b;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        .header .description {
+            font-size: 1rem;
+            color: #475569;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Framework Section */
+        .framework {
+            background: white;
+            padding: 3rem 2rem;
+            border-top: 3px solid #e2e8f0;
+        }
+
+        .framework-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .framework-intro {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 2.5rem;
+            font-size: 1.125rem;
+        }
+
+        .checklist {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .checklist-item {
+            background: #f8fafc;
+            border-left: 4px solid #cbd5e1;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: all 0.3s;
+        }
+
+        .checklist-item:hover {
+            border-left-color: #3b82f6;
+            transform: translateX(4px);
+        }
+
+        .checkbox-wrapper {
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+        }
+
+        .custom-checkbox {
+            width: 28px;
+            height: 28px;
+            border: 2px solid #cbd5e1;
+            border-radius: 0.375rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .custom-checkbox:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+
+        .checkmark {
+            display: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1.125rem;
+        }
+
+        .checklist-content h3 {
+            font-size: 1.25rem;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .checklist-content p {
+            font-size: 0.9375rem;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Scorecards */
+        .scorecards {
+            background: #f8fafc;
+            padding: 3rem 2rem;
+            border-top: 3px solid #e2e8f0;
+        }
+
+        .scorecards-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .scorecards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .scorecard {
+            background: white;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .scorecard-header {
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .scorecard-header.failing {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .scorecard-header.passing {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .scorecard-company {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .scorecard-product {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .scorecard-grade {
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0 auto;
+        }
+
+        .scorecard-body {
+            padding: 2rem;
+        }
+
+        .scorecard-criteria {
+            list-style: none;
+        }
+
+        .scorecard-criteria li {
+            padding: 0.875rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9375rem;
+            color: #475569;
+        }
+
+        .scorecard-criteria li:last-child {
+            border-bottom: none;
+        }
+
+        .criteria-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .criteria-icon.pass {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .criteria-icon.fail {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .scorecard-summary {
+            background: #f8fafc;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid;
+        }
+
+        .failing .scorecard-summary {
+            border-left-color: #ef4444;
+        }
+
+        .passing .scorecard-summary {
+            border-left-color: #10b981;
+        }
+
+        .scorecard-summary-title {
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .scorecard-summary-text {
+            font-size: 0.875rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            color: white;
+            border-radius: 0 0 1rem 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-text {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-cta {
+            display: inline-block;
+            padding: 0.875rem 2rem;
+            background: #3b82f6;
+            color: white;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+        }
+
+        .footer-cta:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(59, 130, 246, 0.4);
+        }
+
+        .footer-author {
+            margin-top: 1.5rem;
+            font-size: 0.875rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .scorecards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>The Demo Decoder</h1>
+            <p class="subtitle">AI Marketing Transparency Framework</p>
+            <p class="description">A simple checklist to evaluate whether enterprise AI marketing is being honest about capabilities, limitations, and implementation realities.</p>
+        </div>
+
+        <!-- Framework Checklist -->
+        <div class="framework">
+            <h2 class="framework-title">What Responsible AI Marketing Should Include</h2>
+            <p class="framework-intro">Check all that apply to your vendor's marketing materials:</p>
+
+            <div class="checklist">
+                <div class="checklist-item">
+                    <div class="checkbox-wrapper">
+                        <div class="custom-checkbox">
+                            <span class="checkmark">✓</span>
+                        </div>
+                    </div>
+                    <div class="checklist-content">
+                        <h3>Accuracy Limitations</h3>
+                        <p>Clearly discloses that AI outputs require human verification and may contain errors or hallucinations</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox-wrapper">
+                        <div class="custom-checkbox">
+                            <span class="checkmark">✓</span>
+                        </div>
+                    </div>
+                    <div class="checklist-content">
+                        <h3>Appropriate Use Cases</h3>
+                        <p>Specifies what tasks the AI is and isn't suitable for, with concrete examples</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox-wrapper">
+                        <div class="custom-checkbox">
+                            <span class="checkmark">✓</span>
+                        </div>
+                    </div>
+                    <div class="checklist-content">
+                        <h3>Implementation Timeline</h3>
+                        <p>Provides realistic timeframes for deployment, including pilot phases and scaling considerations</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox-wrapper">
+                        <div class="custom-checkbox">
+                            <span class="checkmark">✓</span>
+                        </div>
+                    </div>
+                    <div class="checklist-content">
+                        <h3>Security Prerequisites</h3>
+                        <p>Outlines data privacy requirements, security reviews, and compliance considerations</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox-wrapper">
+                        <div class="custom-checkbox">
+                            <span class="checkmark">✓</span>
+                        </div>
+                    </div>
+                    <div class="checklist-content">
+                        <h3>Governance Requirements</h3>
+                        <p>Discusses change management, stakeholder alignment, and organizational readiness</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox-wrapper">
+                        <div class="custom-checkbox">
+                            <span class="checkmark">✓</span>
+                        </div>
+                    </div>
+                    <div class="checklist-content">
+                        <h3>Realistic Time-to-Productivity</h3>
+                        <p>Sets honest expectations for training, adoption curves, and when ROI becomes measurable</p>
+                    </div>
+                </div>
+
+                <div class="checklist-item">
+                    <div class="checkbox-wrapper">
+                        <div class="custom-checkbox">
+                            <span class="checkmark">✓</span>
+                        </div>
+                    </div>
+                    <div class="checklist-content">
+                        <h3>Common Failure Modes</h3>
+                        <p>Acknowledges known issues, edge cases, and scenarios where the system may underperform</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scorecards -->
+        <div class="scorecards">
+            <h2 class="scorecards-title">How Do They Score?</h2>
+
+            <div class="scorecards-grid">
+                <!-- Microsoft Copilot Scorecard -->
+                <div class="scorecard">
+                    <div class="scorecard-header failing">
+                        <div class="scorecard-company">Microsoft</div>
+                        <div class="scorecard-product">365 Copilot</div>
+                        <div class="scorecard-grade">F</div>
+                    </div>
+                    <div class="scorecard-body">
+                        <ul class="scorecard-criteria">
+                            <li>
+                                <span class="criteria-icon fail">✗</span>
+                                <span>Accuracy Limitations</span>
+                            </li>
+                            <li>
+                                <span class="criteria-icon fail">✗</span>
+                                <span>Appropriate Use Cases</span>
+                            </li>
+                            <li>
+                                <span class="criteria-icon fail">✗</span>
+                                <span>Implementation Timeline</span>
+                            </li>
+                            <li>
+                                <span class="criteria-icon fail">✗</span>
+                                <span>Security Prerequisites</span>
+                            </li>
+                            <li>
+                                <span class="criteria-icon fail">✗</span>
+                                <span>Governance Requirements</span>
+                            </li>
+                            <li>
+                                <span class="criteria-icon fail">✗</span>
+                                <span>Realistic Time-to-Productivity</span>
+                            </li>
+                            <li>
+                                <span class="criteria-icon fail">✗</span>
+                                <span>Common Failure Modes</span>
+                            </li>
+                        </ul>
+
+                        <div class="scorecard-summary">
+                            <div class="scorecard-summary-title">Score: 0/7</div>
+                            <div class="scorecard-summary-text">
+                                Marketing focuses exclusively on capabilities with zero disclosure of limitations, implementation complexity, or realistic deployment timelines. The 47-second demo omits all friction points.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Anthropic Claude Scorecard -->
+                <div class="scorecard">
+                    <div class="scorecard-header passing">
+                        <div class="scorecard-company">Anthropic</div>
+                        <div class="scorecard-product">Claude</div>
+                        <div class="scorecard-grade">A</div>
+                    </div>
+                    <div class="scorecard-body">
+                        <ul class="scorecard-criteria">
+                            <li>
+                                <span class="criteria-icon pass">✓</span>
+                                <span>Accuracy Limitations</span>
+                            </li>
+                            <li>
+                                <span class="criteria-icon pass">✓</span>
+                                <span>Appropriate Use Cases</span>
+                            </li>
+                            <li>
+                                <span class="criteria-icon pass">✓</span>
+                                <span>Implementation Timeline</span>
+                            </li>
+                            <li>
+                                <span class="criteria-icon pass">✓</span>
+                                <span>Security Prerequisites</span>
+                            </li>
+                            <li>
+                                <span class="criteria-icon pass">✓</span>
+                                <span>Governance Requirements</span>
+                            </li>
+                            <li>
+                                <span class="criteria-icon pass">✓</span>
+                                <span>Realistic Time-to-Productivity</span>
+                            </li>
+                            <li>
+                                <span class="criteria-icon fail">✗</span>
+                                <span>Common Failure Modes</span>
+                            </li>
+                        </ul>
+
+                        <div class="scorecard-summary">
+                            <div class="scorecard-summary-title">Score: 6/7</div>
+                            <div class="scorecard-summary-text">
+                                Documentation explicitly covers model limitations, use case guidance, security considerations, and implementation best practices. Could improve on failure mode transparency.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-title">Use This Framework to Evaluate Your Vendors</div>
+            <div class="footer-text">
+                Responsible AI marketing doesn't hide the hard parts—it helps you plan for them.
+            </div>
+            <a href="#" class="footer-cta">Download PDF Template</a>
+            <div class="footer-author">Analysis by Such Bauri | suchetanabauri.com</div>
+        </div>
+    </div>
+
+    <script>
+        // Interactive checkbox functionality
+        document.querySelectorAll('.checklist-item').forEach(item => {
+            const checkbox = item.querySelector('.custom-checkbox');
+            const checkmark = item.querySelector('.checkmark');
+            
+            item.addEventListener('click', function() {
+                const isChecked = checkbox.style.background === 'rgb(59, 130, 246)';
+                
+                if (isChecked) {
+                    checkbox.style.background = 'white';
+                    checkbox.style.borderColor = '#cbd5e1';
+                    checkmark.style.display = 'none';
+                } else {
+                    checkbox.style.background = '#3b82f6';
+                    checkbox.style.borderColor = '#3b82f6';
+                    checkmark.style.display = 'block';
+                }
+            });
+        });
+
+        // Print functionality
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                window.print();
+            }
+        });
+    </script>
+</body>
+</html>
